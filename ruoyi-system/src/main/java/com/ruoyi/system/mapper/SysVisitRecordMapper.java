@@ -1,7 +1,8 @@
 package com.ruoyi.system.mapper;
 
-import java.util.List;
 import com.ruoyi.system.domain.SysVisitRecord;
+
+import java.util.List;
 
 /**
  * 访客进出记录Mapper接口
@@ -58,4 +59,16 @@ public interface SysVisitRecordMapper
      * @return 结果
      */
     public int deleteSysVisitRecordByRecordIds(Long[] recordIds);
+
+    /**
+     * 统计今日访客数量
+     */
+    public int selectTodayVisitCount();
+
+    /**
+     * 统计当前在场人数（status=0）
+     */
+    public int selectCurrentVisitCount();
+
+    public int selectTodayLeftCount();
 }

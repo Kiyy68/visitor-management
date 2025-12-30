@@ -1,5 +1,6 @@
 package com.ruoyi.system.service.impl;
 
+import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.system.domain.SysVisitRecord;
 import com.ruoyi.system.mapper.SysVisitRecordMapper;
@@ -103,4 +104,19 @@ public class SysVisitRecordServiceImpl implements ISysVisitRecordService
         // 3. 调用现有的更新方法保存到数据库
         return sysVisitRecordMapper.updateSysVisitRecord(sysVisitRecord);
     }
+
+    @Override
+    public AjaxResult getDashboardStats() {
+        int today = sysVisitRecordMapper.selectTodayVisitCount();   // 今日总入场
+        int current = sysVisitRecordMapper.selectCurrentVisitCount(); // 当前总在场
+        int todayLeft = sysVisitRecordMapper.selectTodayLeftCount();  // 今日已离开 (新增)
+
+        AjaxResult ajax = AjaxResult.success();
+        ajax.put("todayCount", today);
+        ajax.put("currentCount", current);
+        ajax.put("todayLeftCount", todayLeft); // 传给前端
+        return ajax;
+    }
+
+
 }

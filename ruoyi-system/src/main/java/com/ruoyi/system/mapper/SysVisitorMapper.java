@@ -1,7 +1,8 @@
 package com.ruoyi.system.mapper;
 
-import java.util.List;
 import com.ruoyi.system.domain.SysVisitor;
+
+import java.util.List;
 
 /**
  * 访客管理Mapper接口
@@ -58,4 +59,11 @@ public interface SysVisitorMapper
      * @return 结果
      */
     public int deleteSysVisitorByVisitorIds(Long[] visitorIds);
+
+    /**
+     * 根据手机号查询访客
+     * @param phone 手机号
+     * @return 访客信息
+     */
+    public SysVisitor selectVisitorByPhone(String phone);
 }

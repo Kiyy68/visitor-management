@@ -107,4 +107,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{visitorId}
         </foreach>
     </delete>
+
+    <select id="selectVisitorByPhone" parameterType="String" resultMap="SysVisitorResult">
+        <include refid="selectSysVisitorVo"/>
+        where phone = #{phone}
+    </select>
 </mapper>

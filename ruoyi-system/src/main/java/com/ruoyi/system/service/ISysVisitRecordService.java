@@ -1,5 +1,6 @@
 package com.ruoyi.system.service;
 
+import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.system.domain.SysVisitRecord;
 
 import java.util.List;
@@ -65,4 +66,6 @@ public interface ISysVisitRecordService
      * @return 结果
      */
     public int checkoutVisitRecord(SysVisitRecord sysVisitRecord);
+
+    public AjaxResult getDashboardStats();
 }

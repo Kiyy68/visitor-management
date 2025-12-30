@@ -103,4 +103,13 @@ public class SysVisitRecordController extends BaseController
     public AjaxResult checkout(@RequestBody SysVisitRecord sysVisitRecord) {
         return toAjax(sysVisitRecordService.checkoutVisitRecord(sysVisitRecord));
     }
+
+    /**
+     * 获取首页看板统计数据
+     */
+    @GetMapping("/stats")
+    public AjaxResult stats()
+    {
+        return sysVisitRecordService.getDashboardStats();
+    }
 }

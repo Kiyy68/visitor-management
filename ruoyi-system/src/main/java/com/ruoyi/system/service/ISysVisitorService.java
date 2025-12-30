@@ -1,7 +1,8 @@
 package com.ruoyi.system.service;
 
-import java.util.List;
 import com.ruoyi.system.domain.SysVisitor;
+
+import java.util.List;
 
 /**
  * 访客管理Service接口
@@ -58,4 +59,6 @@ public interface ISysVisitorService
      * @return 结果
      */
     public int deleteSysVisitorByVisitorId(Long visitorId);
+
+    public SysVisitor selectVisitorByPhone(String phone);
 }

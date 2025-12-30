@@ -26,6 +26,14 @@ export function addVisitor(data) {
   })
 }
 
+// 根据手机号查询访客
+export function getVisitorByPhone(phone) {
+  return request({
+    url: '/visitor/visitor/phone/' + phone,
+    method: 'get'
+  })
+}
+
 // 修改访客管理
 export function updateVisitor(data) {
   return request({
@@ -42,3 +50,6 @@ export function delVisitor(visitorId) {
     method: 'delete'
   })
 }
+
+
+

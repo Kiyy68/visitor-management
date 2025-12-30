@@ -116,4 +116,19 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             #{recordId}
         </foreach>
     </delete>
+
+    <select id="selectTodayVisitCount" resultType="Integer">
+        SELECT count(*) FROM sys_visit_record
+        WHERE check_in_time >= CURDATE()
+    </select>
+
+    <select id="selectCurrentVisitCount" resultType="Integer">
+        SELECT count(*) FROM sys_visit_record
+        WHERE status = '0'
+    </select>
+
+    <select id="selectTodayLeftCount" resultType="Integer">
+        SELECT count(*) FROM sys_visit_record
+        WHERE check_in_time >= CURDATE() AND status = '1'
+    </select>
 </mapper>

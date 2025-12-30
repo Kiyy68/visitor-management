@@ -54,3 +54,11 @@ export function checkoutVisitRecord(data) {
     data: data
   })
 }
+
+// 获取看板统计数据
+export function getDashboardStats() {
+  return request({
+    url: '/visitor/record/stats',
+    method: 'get'
+  })
+}

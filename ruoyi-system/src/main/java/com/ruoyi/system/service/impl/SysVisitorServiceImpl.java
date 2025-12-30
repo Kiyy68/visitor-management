@@ -1,12 +1,13 @@
 package com.ruoyi.system.service.impl;
 
-import java.util.List;
 import com.ruoyi.common.utils.DateUtils;
+import com.ruoyi.system.domain.SysVisitor;
+import com.ruoyi.system.mapper.SysVisitorMapper;
+import com.ruoyi.system.service.ISysVisitorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import com.ruoyi.system.mapper.SysVisitorMapper;
-import com.ruoyi.system.domain.SysVisitor;
-import com.ruoyi.system.service.ISysVisitorService;
+
+import java.util.List;
 
 /**
  * 访客管理Service业务层处理
@@ -92,5 +93,10 @@ public class SysVisitorServiceImpl implements ISysVisitorService
     public int deleteSysVisitorByVisitorId(Long visitorId)
     {
         return sysVisitorMapper.deleteSysVisitorByVisitorId(visitorId);
+    }
+
+    @Override
+    public SysVisitor selectVisitorByPhone(String phone) {
+        return sysVisitorMapper.selectVisitorByPhone(phone);
     }
 }

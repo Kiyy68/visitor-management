@@ -71,7 +71,8 @@ public class SysVisitorController extends BaseController
     @PostMapping
     public AjaxResult add(@RequestBody SysVisitor sysVisitor)
     {
-        return toAjax(sysVisitorService.insertSysVisitor(sysVisitor));
+        sysVisitorService.insertSysVisitor(sysVisitor);
+        return success(sysVisitor); // 这样前端就能拿到带有 visitorId 的完整对象了
     }
 
     /**
@@ -94,5 +95,14 @@ public class SysVisitorController extends BaseController
     public AjaxResult remove(@PathVariable Long[] visitorIds)
     {
         return toAjax(sysVisitorService.deleteSysVisitorByVisitorIds(visitorIds));
+    }
+
+    /**
+     * 根据手机号获取访客详细信息
+     */
+    @GetMapping(value = "/phone/{phone}")
+    public AjaxResult getByPhone(@PathVariable("phone") String phone)
+    {
+        return success(sysVisitorService.selectVisitorByPhone(phone));
     }
 }

@@ -139,7 +139,12 @@
           <span>{{ parseTime(scope.row.checkOutTime, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
-      <el-table-column label="状态" align="center" prop="status" />
+      <el-table-column label="状态" align="center" prop="status">
+        <template slot-scope="scope">
+          <el-tag v-if="scope.row.status == '0'" type="success">在场</el-tag>
+          <el-tag v-else type="info">已离场</el-tag>
+        </template>
+      </el-table-column>
       <el-table-column label="被访人姓名" align="center" prop="hostName" />
       <el-table-column label="被访人电话" align="center" prop="hostPhone" />
       <el-table-column label="被访单位/部门" align="center" prop="hostUnit" />
@@ -187,6 +192,7 @@
         <el-form-item label="访客ID" prop="visitorId">
           <el-input v-model="form.visitorId" placeholder="请输入访客ID" />
         </el-form-item>
+
         <el-form-item label="入场时间" prop="checkInTime">
           <el-date-picker clearable
             v-model="form.checkInTime"
@@ -195,15 +201,7 @@
             placeholder="请选择入场时间">
           </el-date-picker>
         </el-form-item>
-        <el-form-item label="离场时间" prop="checkOutTime">
-          <el-date-picker clearable
-            v-model="form.checkOutTime"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择离场时间">
-          </el-date-picker>
-        </el-form-item>
-        <el-form-item label="被访人姓名" prop="hostName">
+         <el-form-item label="被访人姓名" prop="hostName">
           <el-input v-model="form.hostName" placeholder="请输入被访人姓名" />
         </el-form-item>
         <el-form-item label="被访人电话" prop="hostPhone">

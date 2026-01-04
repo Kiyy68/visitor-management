@@ -259,7 +259,23 @@ insert into sys_menu values('1057', '生成删除', '116', '3', '#', '', '', '',
 insert into sys_menu values('1058', '导入代码', '116', '4', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:import',            '#', 'admin', sysdate(), '', null, '');
 insert into sys_menu values('1059', '预览代码', '116', '5', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:preview',           '#', 'admin', sysdate(), '', null, '');
 insert into sys_menu values('1060', '生成代码', '116', '6', '#', '', '', '', 1, 0, 'F', '0', '0', 'tool:gen:code',              '#', 'admin', sysdate(), '', null, '');
+-- 社区访客登记管理系统按钮(新增)
+INSERT INTO `sys_menu` VALUES (2000, '访客管理', 2013, 1, 'visitor', 'visitor/visitor/index', NULL, '', 1, 0, 'C', '0', '0', 'visitor:visitor:list', 'list', 'admin', '2026-01-04 23:14:17', 'admin', '2026-01-05 00:55:32', '访客管理菜单');
+INSERT INTO `sys_menu` VALUES (2001, '访客管理查询', 2000, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:visitor:query', '#', 'admin', '2026-01-04 23:14:17', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2002, '访客管理新增', 2000, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:visitor:add', '#', 'admin', '2026-01-04 23:14:17', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2003, '访客管理修改', 2000, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:visitor:edit', '#', 'admin', '2026-01-04 23:14:17', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2004, '访客管理删除', 2000, 4, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:visitor:remove', '#', 'admin', '2026-01-04 23:14:17', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2005, '访客管理导出', 2000, 5, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:visitor:export', '#', 'admin', '2026-01-04 23:14:17', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2006, '访客进出记录', 2013, 1, 'record', 'visitor/record/index', NULL, '', 1, 0, 'C', '0', '0', 'visitor:record:list', 'message', 'admin', '2026-01-04 23:21:45', 'admin', '2026-01-05 00:55:50', '访客进出记录菜单');
+INSERT INTO `sys_menu` VALUES (2007, '访客进出记录查询', 2006, 1, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:record:query', '#', 'admin', '2026-01-04 23:21:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2008, '访客进出记录新增', 2006, 2, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:record:add', '#', 'admin', '2026-01-04 23:21:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2009, '访客进出记录修改', 2006, 3, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:record:edit', '#', 'admin', '2026-01-04 23:21:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2010, '访客进出记录删除', 2006, 4, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:record:remove', '#', 'admin', '2026-01-04 23:21:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2011, '访客进出记录导出', 2006, 5, '#', '', NULL, '', 1, 0, 'F', '0', '0', 'visitor:record:export', '#', 'admin', '2026-01-04 23:21:45', '', NULL, '');
+INSERT INTO `sys_menu` VALUES (2012, '快速登记', 2013, 1, 'quick-register', 'system/visitor/quick', NULL, '', 1, 0, 'C', '0', '0', '', 'number', 'admin', '2026-01-04 23:33:19', 'admin', '2026-01-05 00:56:09', '');
+INSERT INTO `sys_menu` VALUES (2013, '社区访客登记管理系统', 0, 1, 'Visitor-System', NULL, NULL, '', 1, 0, 'M', '0', '0', NULL, 'edit', 'admin', '2026-01-05 00:53:29', '', NULL, '');
 
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- ----------------------------
 -- 6、用户和角色关联表  用户N-1角色

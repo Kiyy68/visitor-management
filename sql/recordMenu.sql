@@ -20,3 +20,5 @@ values('访客进出记录删除', @parentId, '4',  '#', '', 1, 0, 'F', '0', '0'
 
 insert into sys_menu (menu_name, parent_id, order_num, path, component, is_frame, is_cache, menu_type, visible, status, perms, icon, create_by, create_time, update_by, update_time, remark)
 values('访客进出记录导出', @parentId, '5',  '#', '', 1, 0, 'F', '0', '0', 'visitor:record:export',       '#', 'admin', sysdate(), '', null, '');
+
+INSERT INTO `sys_menu` VALUES (2012, '快速登记', 1, 1, 'quick-register', 'system/visitor/quick', NULL, '', 1, 0, 'C', '0', '0', '', '#', 'admin', '2026-01-04 23:33:19', 'admin', '2026-01-04 23:33:45', '');

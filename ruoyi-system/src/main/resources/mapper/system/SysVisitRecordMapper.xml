@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysVisitRecordMapper">
+    
+    <resultMap type="SysVisitRecord" id="SysVisitRecordResult">
+        <result property="recordId"    column="record_id"    />
+        <result property="visitorId"    column="visitor_id"    />
+        <result property="checkInTime"    column="check_in_time"    />
+        <result property="checkOutTime"    column="check_out_time"    />
+        <result property="status"    column="status"    />
+        <result property="hostName"    column="host_name"    />
+        <result property="hostPhone"    column="host_phone"    />
+        <result property="hostUnit"    column="host_unit"    />
+        <result property="reason"    column="reason"    />
+        <result property="reasonDetail"    column="reason_detail"    />
+        <result property="qrCode"    column="qr_code"    />
+        <result property="delFlag"    column="del_flag"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectSysVisitRecordVo">
+        select record_id, visitor_id, check_in_time, check_out_time, status, host_name, host_phone, host_unit, reason, reason_detail, qr_code, del_flag, create_by, create_time, update_by, update_time from sys_visit_record
+    </sql>
+
+    <select id="selectSysVisitRecordList" parameterType="SysVisitRecord" resultMap="SysVisitRecordResult">
+        <include refid="selectSysVisitRecordVo"/>
+        <where>  
+            <if test="visitorId != null "> and visitor_id = #{visitorId}</if>
+            <if test="checkInTime != null "> and check_in_time = #{checkInTime}</if>
+            <if test="checkOutTime != null "> and check_out_time = #{checkOutTime}</if>
+            <if test="status != null  and status != ''"> and status = #{status}</if>
+            <if test="hostName != null  and hostName != ''"> and host_name like concat('%', #{hostName}, '%')</if>
+            <if test="hostPhone != null  and hostPhone != ''"> and host_phone = #{hostPhone}</if>
+            <if test="hostUnit != null  and hostUnit != ''"> and host_unit = #{hostUnit}</if>
+            <if test="reason != null  and reason != ''"> and reason = #{reason}</if>
+            <if test="reasonDetail != null  and reasonDetail != ''"> and reason_detail = #{reasonDetail}</if>
+            <if test="qrCode != null  and qrCode != ''"> and qr_code = #{qrCode}</if>
+        </where>
+    </select>
+    
+    <select id="selectSysVisitRecordByRecordId" parameterType="Long" resultMap="SysVisitRecordResult">
+        <include refid="selectSysVisitRecordVo"/>
+        where record_id = #{recordId}
+    </select>
+
+    <insert id="insertSysVisitRecord" parameterType="SysVisitRecord" useGeneratedKeys="true" keyProperty="recordId">
+        insert into sys_visit_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="visitorId != null">visitor_id,</if>
+            <if test="checkInTime != null">check_in_time,</if>
+            <if test="checkOutTime != null">check_out_time,</if>
+            <if test="status != null">status,</if>
+            <if test="hostName != null and hostName != ''">host_name,</if>
+            <if test="hostPhone != null">host_phone,</if>
+            <if test="hostUnit != null">host_unit,</if>
+            <if test="reason != null">reason,</if>
+            <if test="reasonDetail != null">reason_detail,</if>
+            <if test="qrCode != null">qr_code,</if>
+            <if test="delFlag != null">del_flag,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="visitorId != null">#{visitorId},</if>
+            <if test="checkInTime != null">#{checkInTime},</if>
+            <if test="checkOutTime != null">#{checkOutTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="hostName != null and hostName != ''">#{hostName},</if>
+            <if test="hostPhone != null">#{hostPhone},</if>
+            <if test="hostUnit != null">#{hostUnit},</if>
+            <if test="reason != null">#{reason},</if>
+            <if test="reasonDetail != null">#{reasonDetail},</if>
+            <if test="qrCode != null">#{qrCode},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSysVisitRecord" parameterType="SysVisitRecord">
+        update sys_visit_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="visitorId != null">visitor_id = #{visitorId},</if>
+            <if test="checkInTime != null">check_in_time = #{checkInTime},</if>
+            <if test="checkOutTime != null">check_out_time = #{checkOutTime},</if> <if test="status != null">status = #{status},</if>                     <if test="hostName != null and hostName != ''">host_name = #{hostName},</if>
+            <if test="hostPhone != null">host_phone = #{hostPhone},</if>
+            <if test="hostUnit != null">host_unit = #{hostUnit},</if>
+            <if test="reason != null">reason = #{reason},</if>
+            <if test="reasonDetail != null">reason_detail = #{reasonDetail},</if>
+            <if test="qrCode != null">qr_code = #{qrCode},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where record_id = #{recordId}
+    </update>
+
+    <delete id="deleteSysVisitRecordByRecordId" parameterType="Long">
+        delete from sys_visit_record where record_id = #{recordId}
+    </delete>
+
+    <delete id="deleteSysVisitRecordByRecordIds" parameterType="String">
+        delete from sys_visit_record where record_id in 
+        <foreach item="recordId" collection="array" open="(" separator="," close=")">
+            #{recordId}
+        </foreach>
+    </delete>
+
+    <select id="selectTodayVisitCount" resultType="Integer">
+        SELECT count(*) FROM sys_visit_record
+        WHERE check_in_time >= CURDATE()
+    </select>
+
+    <select id="selectCurrentVisitCount" resultType="Integer">
+        SELECT count(*) FROM sys_visit_record
+        WHERE status = '0'
+    </select>
+
+    <select id="selectTodayLeftCount" resultType="Integer">
+        SELECT count(*) FROM sys_visit_record
+        WHERE check_in_time >= CURDATE() AND status = '1'
+    </select>
+</mapper>
